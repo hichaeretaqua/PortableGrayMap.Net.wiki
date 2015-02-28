@@ -14,6 +14,7 @@ P1, P2 and P3 are pure ASCII files that you can easily read yourself. The other 
 
 There is a reader Factory that creates all readers needed:
     
+    using PortableGrayMap;
     using PortableGrayMap.Reader;
     
     var p1Reader = ReaderFactory.AsciiPortableBitmapReader;
@@ -21,6 +22,7 @@ There is a reader Factory that creates all readers needed:
 
 You can also read from streams:
     
+    using PortableGrayMap;
     using PortableGrayMap.Reader;
     
     var p1Reader = ReaderFactory.AsciiPortableBitmapReader;
@@ -31,6 +33,7 @@ You can also read from streams:
 
 The ReadFromStream methods in the different Reader interfaces are more flexible. On the one hand they allow to read from every stream, on the other hand you can load multiple images from one file. The PortbaleMap format allows to concatenate multiple images into one big file. This possible, but not recommended. Most of the programs that can read PortableMaps only read the first image (as ReadFromFile() does).
     
+    using PortableGrayMap;
     using PortableGrayMap.Reader;
     
     var p1Reader = ReaderFactory.AsciiPortableBitmapReader;
@@ -42,3 +45,17 @@ The ReadFromStream methods in the different Reader interfaces are more flexible.
     }
 
 
+## Write a PortableMap
+Writing a bitmap is handled by one of the different writes provided by WriterFactory. Here you can choose a writer based on your image format.
+* IPortableBitmap => IPortableBitmapWriter
+* IPortableGraymap => IPortableGraymapWriter
+* IPortablePixmap => IPortablePixmap
+
+With to following code you read a P1 image and save it as P4 image:
+
+    using PortableGrayMap;
+    using PortableGrayMap.Writer;
+    using PortableGrayMap.Reader;
+
+    var bitmap = ReaderFactory.AsciiPortableBitmapReader.ReadFromFile("filePath");
+    WriterFactory.BinaryPortableBitmapWriter.WriteToFile("newFilePath", bitmap);
