@@ -59,3 +59,23 @@ With to following code you read a P1 image and save it as P4 image:
 
     var bitmap = ReaderFactory.AsciiPortableBitmapReader.ReadFromFile("filePath");
     WriterFactory.BinaryPortableBitmapWriter.WriteToFile("newFilePath", bitmap);
+
+## Convert Image to more common formats
+In order to display PortableMaps in WinForms or WPF, they had to be converter into a System.Drawing.Bitmap or System.Windows.Media.Imaging.ImageSource. This is done by converters.
+Convert to PortbaleBitmap to Bitmap:
+
+    using PortableGrayMap;
+    using PortableGrayMap.Conveter;
+    using PortableGrayMap.Reader;
+
+    var pbmBitmap = ReaderFactory.AsciiPortableBitmapReader.ReadFromFile("filePath");
+    var winformsBitmap = ConverterFactory.ToBitmapConverter.ConvertFrom(pbmBitmap);
+
+Convert  PortbaleGraymap To BitmapSource:
+
+    using PortableGrayMap;
+    using PortableGrayMap.Conveter;
+    using PortableGrayMap.Reader;
+
+    var graymap = ReaderFactory.AsciiPortableGraymapReader.ReadFromFile("filePath");
+    var wpfBitmap = ConverterFactory.ToBitmapSourceConverter.ConvertFrom(graymap);
