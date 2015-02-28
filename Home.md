@@ -1,5 +1,3 @@
-Welcome to the PortableGrayMap.Net wiki!
-
 # Getting Started
 
 ## Read a PortableMap
@@ -79,3 +77,6 @@ Convert  PortbaleGraymap To BitmapSource:
 
     var graymap = ReaderFactory.AsciiPortableGraymapReader.ReadFromFile("filePath");
     var wpfBitmap = ConverterFactory.ToBitmapSourceConverter.ConvertFrom(graymap);
+
+# About
+All Factories are using the Lazy<> classed in order to create and maintain instances. So you can call the Factories as often as you want without creating unnecessary instances. 
