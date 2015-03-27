@@ -82,7 +82,7 @@ Convert  PortbaleGraymap To BitmapSource:
 Functions that already exists:
 * Read P1, P2, P3, P4, P5, P6 images.
 * Write P1, P2, P3, P4, P5, P6 images.
-* Convert IPortbaleBitmap(P1, P4) and IPortableGraymap(P2, P5) to Bitmap and BitmapSource.
+* Convert P1, P2, P3, P4, P5, P6 to Bitmap or BitmapSource.
 
 Planned features:
 * Convert IPortbaleBitmap, IPortableGraymap and IPortablePixmap to Bitmap and BitmapSource and back.
